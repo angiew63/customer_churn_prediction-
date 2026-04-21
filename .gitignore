@@ -1,0 +1,49 @@
+# Python internals
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environments 
+.venv/
+venv/
+env/
+ENV/
+bin/
+lib/
+develop-eggs/
+dist/
+eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Data (Keep raw data off GitHub)
+*.csv
+*.xlsx
+*.sqlite
+*.pkl
+*.parquet
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+logs/
+temp/
+tmp/
