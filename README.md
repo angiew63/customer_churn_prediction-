@@ -171,9 +171,13 @@ jupyter
   ```
 
  2. **Install Requirements**
-    ```bash
+   ``` bash
     pip install -r requirements.txt
+<<<<<<< HEAD
    
+=======
+   ```
+>>>>>>> ca1e2a5 (docs: update project overview and setup instructions)
  3. **Run notebook**
     Open notebooks/syriatel_churn.ipynb in Jupyter or VS Code to view the full workflow.
     Execute cells to reproduce the analysis
