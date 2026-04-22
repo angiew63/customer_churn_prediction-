@@ -164,29 +164,30 @@ jupyter
 
 #  Installation and Usage
 
- 1. **Clone the repository:**
+ ### 1. Clone the repository:
    ```bash
    git clone https://github.com/angiew63/syriatel-churn-prediction.git
    cd syriatel-churn-prediction
   ```
 
- 2. **Install Requirements**
+ ### 2. Install Requirements
    ``` bash
     pip install -r requirements.txt
-<<<<<<< HEAD
-   
-=======
-   ```
->>>>>>> ca1e2a5 (docs: update project overview and setup instructions)
- 3. **Run notebook**
+  ``` 
+
+ ### 3. Run notebook
     Open notebooks/syriatel_churn.ipynb in Jupyter or VS Code to view the full workflow.
     Execute cells to reproduce the analysis
 
+----
 
-# Limitations
+
+## Limitations
 - No time-based features → cannot predict when churn will occur
 - Model performance may degrade over time → requires retraining
 - Class imbalance handled, but still impacts minority class prediction
+
+----
 
 
 ## Author
@@ -194,4 +195,3 @@ Angela Mutiga
 
 ## License
 MIT
-EOF
