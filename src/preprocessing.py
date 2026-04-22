@@ -22,25 +22,22 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
     def transform(self, X):
         X = X.copy()
         
-        # Total usage
-        X['total_minutes'] = (
-            X['total day minutes'] +
-            X['total eve minutes'] +
-            X['total night minutes']
-        )
-        
-        # Total charges
-        X['total_charge'] = (
-            X['total day charge'] +
-            X['total eve charge'] +
-            X['total night charge']
-        )
-        
-        # Service call intensity
-        X['calls_per_minute'] = X['customer service calls'] / (X['total day minutes'] + 1)
-        
-        # High complaint flag
-        X['many_service_calls'] = (X['customer service calls'] > 3).astype(int)
+        # Only add new features if original columns exist
+        if 'total day minutes' in X.columns:
+            X['total_minutes'] = (
+                X['total day minutes'] +
+                X['total eve minutes'] +
+                X['total night minutes']
+            )
+            
+            X['total_charge'] = (
+                X['total day charge'] +
+                X['total eve charge'] +
+                X['total night charge']
+            )
+            
+            X['calls_per_minute'] = X['customer service calls'] / (X['total day minutes'] + 1)
+            X['many_service_calls'] = (X['customer service calls'] > 3).astype(int)
         
         return X
 
@@ -49,7 +46,7 @@ def create_preprocessing_pipeline():
     """
     Create a preprocessing pipeline with scaling and encoding.
     """
-    # Define columns
+    # Define columns (these must match your dataframe AFTER feature engineering)
     numeric_cols = [
         'account length', 'area code', 'number vmail messages',
         'total day minutes', 'total day calls', 'total day charge',
@@ -59,13 +56,14 @@ def create_preprocessing_pipeline():
         'customer service calls'
     ]
     
+    # These columns will be one-hot encoded
     categorical_cols = ['international plan', 'voice mail plan']
     
     # Create preprocessor
     preprocessor = ColumnTransformer(
         transformers=[
             ('num', StandardScaler(), numeric_cols),
-            ('cat', OneHotEncoder(drop='first'), categorical_cols)
+            ('cat', OneHotEncoder(drop='first', sparse_output=False), categorical_cols)
         ]
     )
     
