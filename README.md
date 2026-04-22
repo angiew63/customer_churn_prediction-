@@ -168,12 +168,12 @@ jupyter
    ```bash
    git clone https://github.com/angiew63/syriatel-churn-prediction.git
    cd syriatel-churn-prediction
-
+  ```
 
  2. **Install Requirements**
     ```bash
     pip install -r requirements.txt
-
+   
  3. **Run notebook**
     Open notebooks/syriatel_churn.ipynb in Jupyter or VS Code to view the full workflow.
     Execute cells to reproduce the analysis
